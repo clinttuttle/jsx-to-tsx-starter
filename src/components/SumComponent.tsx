@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 function SumComponent() {
   const [num1, setNum1] = useState(0);
@@ -14,8 +14,20 @@ function SumComponent() {
   return (
     <div>
       <br></br>
-      <input type="number" value={num1} onChange={(e) => setNum1(e.target.value)} />
-      <input type="number" value={num2} onChange={(e) => setNum2(e.target.value)} />
+      <input
+        type="number"
+        value={num1}
+        onChange={(e) => setNum1(Number(e.target.value))}
+        placeholder="Enter first number"
+        title="First number"
+      />
+      <input
+        type="number"
+        value={num2}
+        onChange={(e) => setNum2(Number(e.target.value))}
+        placeholder="Enter second number"
+        title="Second number"
+      />
       <button onClick={calculateSum}>Calculate Sum</button>
       <p>Sum: {sum}</p>
     </div>
